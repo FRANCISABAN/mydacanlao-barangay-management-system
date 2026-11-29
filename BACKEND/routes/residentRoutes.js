@@ -7,6 +7,8 @@ router.use(authenticate)
 
 // Each route names the permission it needs (config/roles.js). The Secretary only has resident:view,
 // so every write below answers 403 for the Secretary (1.4.1). The BHW can do all of them (2.3.1).
+router.get('/', authorize('resident:view'), ctrl.list) // 2.1.3 / 2.1.2
+router.get('/:id', authorize('resident:view'), ctrl.get) // 2.1.3
 
 router.delete('/:id', forbid('Resident records cannot be deleted.'))
 

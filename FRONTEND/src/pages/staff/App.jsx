@@ -9,11 +9,13 @@ import Login from './Login.jsx'
 import ResidentRequest from './ResidentRequest.jsx'
 import Requests from '../secretary/Requests.jsx'
 import RequestDetail from '../secretary/RequestDetail.jsx'
+import Residents from './Residents.jsx'
 
 /* 1.4.1 / 2.3.1 Show only the navigation allowed for the signed-in account (Secretary or BHW).
    `perm` can be a list: the account needs any one of them. */
 const NAV = [
   { to: '/requests', label: 'Certification requests', icon: 'file', perm: 'cert:view' },
+  { to: '/residents', label: 'Residents', icon: 'users', perm: 'resident:view' },
 ]
 
 // Is the account allowed? `perm` is one permission or a list (any one is enough).
@@ -27,6 +29,7 @@ function match(path, can) {
   // The same address shows the dashboard that fits the role.
   if (a === 'requests') return b ? { perm: 'cert:view', el: <RequestDetail id={b} key={b} /> } : { perm: 'cert:view', el: <Requests /> }
   if (a === 'residents') {
+    if (!b) return { perm: 'resident:view', el: <Residents key={window.location.hash} /> }
     return null
   }
   if (a === 'households') {
