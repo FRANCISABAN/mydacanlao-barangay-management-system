@@ -10,12 +10,14 @@ import ResidentRequest from './ResidentRequest.jsx'
 import Requests from '../secretary/Requests.jsx'
 import RequestDetail from '../secretary/RequestDetail.jsx'
 import Residents from './Residents.jsx'
+import { HouseholdDetail, HouseholdEdit, Households } from './Households.jsx'
 
 /* 1.4.1 / 2.3.1 Show only the navigation allowed for the signed-in account (Secretary or BHW).
    `perm` can be a list: the account needs any one of them. */
 const NAV = [
   { to: '/requests', label: 'Certification requests', icon: 'file', perm: 'cert:view' },
   { to: '/residents', label: 'Residents', icon: 'users', perm: 'resident:view' },
+  { to: '/households', label: 'Households', icon: 'home', perm: 'household:view' },
 ]
 
 // Is the account allowed? `perm` is one permission or a list (any one is enough).
@@ -33,6 +35,9 @@ function match(path, can) {
     return null
   }
   if (a === 'households') {
+    if (!b) return { perm: 'household:view', el: <Households /> }
+    if (c === 'edit') return { perm: 'household:edit', el: <HouseholdEdit id={b} key={b} /> }
+    return { perm: 'household:view', el: <HouseholdDetail id={b} key={b} /> }
   }
   return null
 }
