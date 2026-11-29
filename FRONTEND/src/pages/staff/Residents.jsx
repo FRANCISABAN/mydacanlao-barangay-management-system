@@ -35,6 +35,7 @@ export default function Residents() {
       <PageHeader
         title="Residents"
         sub={readOnly ? 'Registered residents of the barangay. Records are read-only here.' : 'Register, search, and update the barangay’s residents.'}
+        actions={can('resident:create') && <Link to="/residents/new" className="btn primary"><Icon name="plus" size={16} /> Register resident</Link>}
       />
       <div className="toolbar">
         <SearchBox label="Search residents" placeholder="Search by name, resident ID, or household" value={filters.q} onChange={change('q')} />
@@ -151,6 +152,7 @@ function ResidentModal({ id, onClose, onChanged }) {
               {r.updatedBy && <><dt>Last updated</dt><dd>{r.updatedBy}, {fmtDateTime(r.updatedAt)}</dd></>}
             </dl>
             {!can('resident:edit') && <p className="note">Resident records cannot be edited from this account.</p>}
+            {can('resident:verify') && <VerifyPanel key={`${r.verificationStatus}|${r.verifiedAt}`} r={r} onSaved={refresh} />}
           </>
         )}
       </Modal>
@@ -159,5 +161,51 @@ function ResidentModal({ id, onClose, onChanged }) {
 }
 
 /* 2.1.2 Record the result of checking the resident's information. */
+function VerifyPanel({ r, onSaved }) {
+  const [status, setStatus] = useState(VERIFY_RESULTS.includes(r.verificationStatus) ? r.verificationStatus : 'verified')
+  const [remarks, setRemarks] = useState(r.verificationRemarks)
+  const [errors, setErrors] = useState({})
+  const [formErr, setFormErr] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(e) {
+    e.preventDefault()
+    const v = { status, remarks: clean(remarks) }
+    const next = checkVerification(v)
+    setErrors(next)
+    setFormErr('')
+    if (Object.keys(next).length) return
+    setBusy(true)
+    try {
+      await api.verifyResident({ id: r.id, ...v })
+      toast(`${r.fullName}: ${VERIFICATION[status].label.toLowerCase()}.`)
+      announceChange()
+      onSaved()
+    } catch (err) {
+      setErrors(err.fields || {})
+      setFormErr(err.message)
+    }
+    setBusy(false)
+  }
+
+  return (
+    <form className="subpanel form" onSubmit={submit} noValidate aria-labelledby={`vf-${r.id}`}>
+      <h3 id={`vf-${r.id}`}>Verify this resident’s information</h3>
+      <p className="muted small">Compare the record with the supporting documents or the household masterlist, then record the result.</p>
+      {formErr && <p className="note error" role="alert">{formErr}</p>}
+      <Field label="Result" error={errors.status}>
+        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+          {VERIFY_RESULTS.map((k) => <option key={k} value={k}>{VERIFICATION[k].label}</option>)}
+        </select>
+      </Field>
+      <Field label="Remarks" error={errors.remarks} hint={status === 'needs_correction' ? 'Required. Say what needs to be corrected.' : 'Optional. For example, which document you checked.'}>
+        <textarea rows={2} maxLength={500} value={remarks} onChange={(e) => setRemarks(e.target.value)} />
+      </Field>
+      <div className="row end">
+        <button className="btn primary" disabled={busy}>{busy ? 'Saving…' : 'Save verification'}</button>
+      </div>
+    </form>
+  )
+}
 
 /* 2.1.3 Audit trail: what changed, who changed it, and when. */

@@ -10,6 +10,10 @@ export const ROLES = {
     label: 'Barangay Secretary',
     perms: ['cert:view', 'cert:manage', 'resident:view', 'household:view', 'household:edit'],
   },
+  bhw: {
+    label: 'Barangay Health Worker',
+    perms: ['resident:create', 'resident:verify'],
+  },
 }
 
 export const permsOf = (role) => ROLES[role]?.perms ?? []

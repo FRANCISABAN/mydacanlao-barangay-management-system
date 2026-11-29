@@ -85,10 +85,54 @@ export async function getResident({ id }) {
 }
 
 /* 2.1.1 / 2.1.2 / 2.2.3 Register a resident in an existing household. */
+export async function createResident(body = {}, user) {
+  const values = readPerson(body)
+  const errors = checkPerson(values)
+  const relationship = clean(body.relationship)
+  const householdId = clean(body.householdId)
+  const relErr = checkRelationship(relationship)
+  if (relErr) errors.relationship = relErr
+  if (!householdId) errors.householdId = 'Select the household this resident belongs to.'
+  if (Object.keys(errors).length) throw new ApiError(FIX, 422, errors)
+
+  return sequelize.transaction(async (transaction) => {
+    const hh = await Household.findByPk(householdId, { transaction })
+    if (!hh) throw new ApiError(FIX, 422, { householdId: 'This household does not exist.' })
+    await assertNotDuplicate(values, null, transaction)
+
+    const id = await nextSerial('RES', Resident, transaction)
+    const record = { ...values, id, householdId, relationship, version: 1, createdBy: user.name, createdAt: new Date() }
+    await Resident.create(record, { transaction })
+    await writeAudit(transaction, {
+      residentId: id,
+      action: 'create',
+      changes: Object.fromEntries([...PERSON_FIELDS, 'householdId', 'relationship'].map((f) => [f, { from: '', to: record[f] }])),
+      user,
+    })
+    return { id, householdId, fullName: fullName(record) }
+  })
+}
 
 /* 2.1.3 Edit an existing resident. The household is not changed here (see reassignResident). */
 
 /* 2.1.2 Record the verification result, the remarks, and who recorded it. */
+export async function verifyResident({ id, status, remarks }, user) {
+  const v = { status: clean(status), remarks: clean(remarks) }
+  const errors = checkVerification(v)
+  if (Object.keys(errors).length) throw new ApiError(FIX, 422, errors)
+
+  return sequelize.transaction(async (transaction) => {
+    const r = await Resident.findByPk(id, { transaction, lock: transaction.LOCK.UPDATE })
+    if (!r) throw new ApiError('Resident not found.', 404)
+    const changes = {
+      verificationStatus: { from: r.verificationStatus, to: v.status },
+      verificationRemarks: { from: r.verificationRemarks, to: v.remarks },
+    }
+    await r.update({ verificationStatus: v.status, verificationRemarks: v.remarks, verifiedBy: user.name, verifiedAt: new Date() }, { transaction })
+    await writeAudit(transaction, { residentId: id, action: 'verify', changes, user })
+    return { ok: true, verificationStatus: r.verificationStatus, verifiedBy: r.verifiedBy, verifiedAt: r.verifiedAt }
+  })
+}
 
 /* 2.2.3 Move a resident to another household (a transfer). */
 
