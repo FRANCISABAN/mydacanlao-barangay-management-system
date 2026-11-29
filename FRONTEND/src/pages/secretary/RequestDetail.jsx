@@ -37,8 +37,8 @@ export default function RequestDetail({ id }) {
       />
       <div className="detail-grid">
         <div className="detail-main">
-          <p>Applicant: {req.submitted.fullName} · Submitted: {fmtDate(req.submittedAt)}</p>
-
+          <ApplicantReview req={req} />
+          <Requirements req={req} onChanged={reload} />
           <Remarks req={req} onChanged={reload} />
         </div>
         <aside className="detail-side">
