@@ -25,7 +25,7 @@ export default function Login() {
     try {
       const user = await login({ username: form.username.trim(), password: form.password })
       toast(`Logged in as ${user.label}.`)
-      go('/requests')
+      go(user.role === 'secretary' ? '/dashboard' : '/residents/new')
     } catch (err) {
       setFormErr(err.message)
       setBusy(false)
@@ -38,7 +38,7 @@ export default function Login() {
       <main className="landing narrow">
         <form className="panel form" onSubmit={submit} noValidate>
           <h1>Staff log in</h1>
-          <p className="sub">For the Barangay Secretary account.</p>
+          <p className="sub">For the Barangay Secretary and Barangay Health Worker accounts.</p>
           {signedIn && <p className="note">You are already logged in. <Link to="/dashboard" className="link">Open dashboard</Link></p>}
           {formErr && <p className="note error" role="alert">{formErr}</p>}
           <Field label="Username" error={errors.username}>

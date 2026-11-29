@@ -1,3 +1,4 @@
+import StaffSidebar from '../../components/staff/StaffSidebar.jsx'
 import { useEffect } from 'react'
 import { useAuth } from '../../lib/staff/auth.js'
 import { go, parseHash, useHash } from '../../lib/staff/router.js'
@@ -11,6 +12,7 @@ import Dashboard from '../secretary/SecretaryDashboard.jsx'
 import Requests from '../secretary/Requests.jsx'
 import RequestDetail from '../secretary/RequestDetail.jsx'
 import Residents from './Residents.jsx'
+import { ResidentRegister } from './ResidentForm.jsx'
 import { HouseholdDetail, HouseholdEdit, Households } from './Households.jsx'
 
 /* 1.4.1 / 2.3.1 Show only the navigation allowed for the signed-in account (Secretary or BHW).
@@ -35,6 +37,7 @@ function match(path, can) {
   if (a === 'requests') return b ? { perm: 'cert:view', el: <RequestDetail id={b} key={b} /> } : { perm: 'cert:view', el: <Requests /> }
   if (a === 'residents') {
     if (!b) return { perm: 'resident:view', el: <Residents key={window.location.hash} /> }
+    if (b === 'new') return { perm: 'resident:create', el: <ResidentRegister key={window.location.hash} /> }
     return null
   }
   if (a === 'households') {
@@ -92,7 +95,7 @@ export default function App() {
 
   return (
     <div className="shell">
-      <SecretarySidebar auth={auth} path={path} nav={NAV} allowed={allowed} />
+      <StaffSidebar auth={auth} path={path} nav={NAV} allowed={allowed} />
       <main className="main">
         {!route ? (
           <Restricted title="Page not found" text="This page does not exist." />
