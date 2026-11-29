@@ -37,12 +37,12 @@ export default function RequestDetail({ id }) {
       />
       <div className="detail-grid">
         <div className="detail-main">
-          <ApplicantReview req={req} />
-          <Requirements req={req} onChanged={reload} />
-          <Remarks req={req} onChanged={reload} />
+          <p>Applicant: {req.submitted.fullName} · Submitted: {fmtDate(req.submittedAt)}</p>
+
+
         </div>
         <aside className="detail-side">
-          <StatusPanel req={req} problems={problems} validCount={validCount} onChanged={reload} />
+
         </aside>
       </div>
     </>
@@ -101,10 +101,10 @@ function ApplicantReview({ req }) {
   )
 }
 
-/* 1.2.2 / 1.2.3 Requirements and validation */
+/* 1.2.2 / 1.2.2 Requirements and validation */
 function Requirements({ req, onChanged }) {
   const { can } = useAuth()
-  const editable = can('cert:manage') && req.status === 'under_review'
+  const editable = false
   return (
     <section className="panel" aria-labelledby="req-h">
       <div className="panel-head"><h2 id="req-h">Submitted requirements</h2></div>
@@ -226,7 +226,7 @@ function RequirementRow({ req, item, editable, onChanged }) {
   )
 }
 
-/* 1.1.4 Remarks */
+/* 1.1.3 Remarks */
 function Remarks({ req, onChanged }) {
   const { can } = useAuth()
   const [text, setText] = useState('')
@@ -276,7 +276,7 @@ function Remarks({ req, onChanged }) {
   )
 }
 
-/* 1.1.3 / 1.2.4 Status and incomplete requirement handling */
+/* 1.1.3 / 1.2.2 Status and incomplete requirement handling */
 function StatusPanel({ req, problems, validCount, onChanged }) {
   const { can } = useAuth()
   const [target, setTarget] = useState(null)

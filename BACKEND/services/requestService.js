@@ -30,24 +30,6 @@ const fileUrl = (id, name) => `/api/certification-requests/${id}/requirements/${
 /* ---------- 1.1.1 / 1.1.2 List, search, filter ---------- */
 export async function listRequests({ q, status, type, from, to } = {}) {
   const where = {}
-  if (q?.trim()) {
-    const like = { [Op.like]: likePattern(q.trim()) }
-    where[Op.or] = [{ applicantName: like }, { id: like }]
-  }
-  if (status) {
-    if (!STATUS_KEYS.includes(status)) throw new ApiError('Unknown status filter.', 422)
-    where.status = status
-  }
-  if (type) {
-    if (!CERT_TYPES[type]) throw new ApiError('Unknown certification type.', 422)
-    where.type = type
-  }
-  if ((from && !isIsoDate(from)) || (to && !isIsoDate(to))) throw new ApiError('Dates must use the YYYY-MM-DD format.', 422)
-  if (from || to) {
-    where.submittedAt = {}
-    if (from) where.submittedAt[Op.gte] = dayStart(from)
-    if (to) where.submittedAt[Op.lte] = dayEnd(to)
-  }
   const rows = await CertificationRequest.findAll({ where, order: [['submittedAt', 'DESC']] })
   return rows.map(brief)
 }
@@ -92,7 +74,7 @@ export async function getRequest({ id }) {
     validation: { status: q.validationStatus, remarks: q.validationRemarks, validatedAt: q.validatedAt, validatedBy: q.validatedBy },
   }))
 
-  // 1.2.2 / 1.2.4 Which required documents are missing, and which failed review.
+  // 1.2.2 / 1.2.2 Which required documents are missing, and which failed review.
   const missing = requirements.filter((q) => !q.file).map((q) => q.name)
   const flagged = requirements.filter((q) => ['invalid', 'resubmit'].includes(q.validation.status)).map((q) => q.name)
   const allValid = requirements.every((q) => q.validation.status === 'valid')
@@ -141,7 +123,7 @@ export async function getRequirementFile({ id, name }) {
   return { path: full, name: q.fileOriginalName, mimeType: q.fileMimeType }
 }
 
-/* ---------- 1.1.3 / 1.2.4 Status management ---------- */
+/* ---------- 1.1.3 / 1.2.2 Status management ---------- */
 export async function updateRequestStatus({ id, status, remark }, user) {
   if (!STATUS_KEYS.includes(status)) throw new ApiError('Unknown status.', 422)
   const text = String(remark ?? '').trim()
@@ -170,7 +152,7 @@ export async function updateRequestStatus({ id, status, remark }, user) {
   return { ...result, email, emailReason, emailDetail }
 }
 
-/* ---------- 1.1.4 Remarks ---------- */
+/* ---------- 1.1.3 Remarks ---------- */
 export async function addRemark({ id, text }, user) {
   const clean = String(text ?? '').trim()
   if (!clean) throw new ApiError('Enter a remark before saving.', 422)
@@ -180,7 +162,7 @@ export async function addRemark({ id, text }, user) {
   return { ok: true }
 }
 
-/* ---------- 1.2.3 Requirement validation ---------- */
+/* ---------- 1.2.2 Requirement validation ---------- */
 export async function validateRequirement({ id, name, status, remarks }, user) {
   if (!REVIEW_RESULTS.includes(status)) throw new ApiError('Choose valid, invalid, or needs resubmission.', 422)
   const note = String(remarks ?? '').trim()

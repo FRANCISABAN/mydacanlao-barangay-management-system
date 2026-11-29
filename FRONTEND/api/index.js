@@ -1,6 +1,6 @@
 // Real API. Every export calls one backend endpoint (noted above each function) and keeps the same
 // arguments and return shapes the pages already use, so the pages need very few changes.
-import { http, httpBlob, qs, ApiError } from './http.js'
+import { http, httpBlob, qs, ApiError } from './http'
 
 export { ApiError }
 

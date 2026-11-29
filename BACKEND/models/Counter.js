@@ -1,5 +1,5 @@
 import { DataTypes } from 'sequelize'
-import { sequelize } from '../config/db.js'
+import { sequelize } from '../config/secretaryBhwDb.js'
 
 // Running number per year for request IDs (CR-2026-0042).
 export default sequelize.define('Counter', {

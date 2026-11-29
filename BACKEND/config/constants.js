@@ -12,7 +12,7 @@ export const TRANSITIONS = {
 }
 export const REMARK_REQUIRED = ['rejected', 'resubmission']
 
-// 1.2.3 Validation result of one requirement.
+// 1.2.2 Validation result of one requirement.
 export const VALIDATION_KEYS = ['pending', 'valid', 'invalid', 'resubmit']
 export const REVIEW_RESULTS = ['valid', 'invalid', 'resubmit']
 

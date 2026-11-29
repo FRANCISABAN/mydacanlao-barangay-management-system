@@ -1,5 +1,5 @@
-import { CERT_TYPES } from '../../lib/staff/constants.js'
-import { fullName } from '../../lib/staff/format.js'
+import { CERT_TYPES } from '../lib/constants'
+import { fullName } from '../lib/format'
 
 export const HOUSEHOLDS = [
   { id: 'HH-001', headId: 'RES-001', address: 'Purok 1, Sitio Maligaya', purok: 1, tenure: 'Owned', contact: '09171234567' },

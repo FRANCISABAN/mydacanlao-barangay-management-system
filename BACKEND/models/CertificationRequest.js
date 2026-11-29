@@ -1,5 +1,5 @@
 import { DataTypes } from 'sequelize'
-import { sequelize } from '../config/db.js'
+import { sequelize } from '../config/secretaryBhwDb.js'
 import { CERT_TYPES, STATUS_KEYS } from '../config/constants.js'
 
 // The applicant's own answers (1.2.1) are stored in the same row as the request.
