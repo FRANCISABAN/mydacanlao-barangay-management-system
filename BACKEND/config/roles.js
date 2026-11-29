@@ -8,7 +8,7 @@
 export const ROLES = {
   secretary: {
     label: 'Barangay Secretary',
-    perms: ['cert:view', 'cert:manage', 'resident:view'],
+    perms: ['cert:view', 'cert:manage', 'resident:view', 'household:view', 'household:edit'],
   },
 }
 
