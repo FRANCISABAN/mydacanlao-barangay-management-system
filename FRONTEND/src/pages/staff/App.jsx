@@ -12,8 +12,8 @@ import Dashboard from '../secretary/SecretaryDashboard.jsx'
 import Requests from '../secretary/Requests.jsx'
 import RequestDetail from '../secretary/RequestDetail.jsx'
 import Residents from './Residents.jsx'
-import { ResidentRegister } from './ResidentForm.jsx'
-import { HouseholdDetail, HouseholdEdit, Households } from './Households.jsx'
+import { ResidentEdit, ResidentRegister } from './ResidentForm.jsx'
+import { HouseholdDetail, HouseholdEdit, HouseholdRegister, Households } from './Households.jsx'
 
 /* 1.4.1 / 2.3.1 Show only the navigation allowed for the signed-in account (Secretary or BHW).
    `perm` can be a list: the account needs any one of them. */
@@ -38,10 +38,12 @@ function match(path, can) {
   if (a === 'residents') {
     if (!b) return { perm: 'resident:view', el: <Residents key={window.location.hash} /> }
     if (b === 'new') return { perm: 'resident:create', el: <ResidentRegister key={window.location.hash} /> }
+    if (c === 'edit') return { perm: 'resident:edit', el: <ResidentEdit id={b} key={b} /> }
     return null
   }
   if (a === 'households') {
     if (!b) return { perm: 'household:view', el: <Households /> }
+    if (b === 'new') return { perm: 'household:create', el: <HouseholdRegister /> }
     if (c === 'edit') return { perm: 'household:edit', el: <HouseholdEdit id={b} key={b} /> }
     return { perm: 'household:view', el: <HouseholdDetail id={b} key={b} /> }
   }

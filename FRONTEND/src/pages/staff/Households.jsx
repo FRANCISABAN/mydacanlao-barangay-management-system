@@ -31,6 +31,7 @@ export function Households() {
       <PageHeader
         title="Households"
         sub="Registered households and their members."
+        actions={can('household:create') && <Link to="/households/new" className="btn primary"><Icon name="plus" size={16} /> Register household</Link>}
       />
       <div className="toolbar">
         <SearchBox label="Search households" placeholder="Search by household ID, head, or address" value={filters.q} onChange={change('q')} />
@@ -240,3 +241,112 @@ function HouseholdFields({ form, set, errors }) {
 }
 
 /* 2.2.1 / 2.2.2 Register a household together with its head */
+export function HouseholdRegister() {
+  const [form, setForm] = useState({ address: '', purok: '', tenure: '', contact: '' })
+  const [mode, setMode] = useState('new') // 'new' resident as head, or an 'existing' registered resident
+  const [head, setHead] = useState(emptyPerson)
+  const [picked, setPicked] = useState(null)
+  const [errors, setErrors] = useState({})
+  const [formErr, setFormErr] = useState('')
+  const [dup, setDup] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(null)
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+
+  async function submit(e) {
+    e.preventDefault()
+    setDup(null)
+    const v = readHousehold(form)
+    const next = checkHousehold(v)
+    let body = { ...form }
+    if (mode === 'existing') {
+      if (!picked) next.head = 'Choose the resident who will be the household head.'
+      else body = { ...body, headId: picked.id }
+    } else {
+      // One contact number only: the household's number is also the new head's number.
+      const person = { ...readPerson(head), contact: v.contact }
+      for (const [k, msg] of Object.entries(checkPerson(person))) next[`head.${k}`] = msg
+      body = { ...body, head: person }
+    }
+    setErrors(next)
+    if (Object.keys(next).length) {
+      setFormErr(FIX)
+      return
+    }
+    setFormErr('')
+    setBusy(true)
+    try {
+      const res = await api.createHousehold(body)
+      toast(`Household ${res.id} registered.`)
+      announceChange()
+      setDone(res)
+    } catch (err) {
+      setErrors(err.fields || {})
+      setFormErr(err.message)
+      setDup(err.data?.duplicate ?? null)
+    }
+    setBusy(false)
+  }
+
+  function another() {
+    setForm({ address: '', purok: '', tenure: '', contact: '' })
+    setHead(emptyPerson())
+    setPicked(null)
+    setMode('new')
+    setErrors({})
+    setFormErr('')
+    setDone(null)
+  }
+
+  if (done) {
+    return (
+      <>
+        <PageHeader title="Household registered" back={{ to: '/households', label: 'Households' }} />
+        <section className="panel" role="status">
+          <h2>Household {done.id}</h2>
+          <p>Registered with head <strong>{done.headId}</strong>. You can now add the other members.</p>
+          <div className="row">
+            <Link to={`/residents/new?household=${done.id}`} className="btn primary">Add a member</Link>
+            <Link to={`/households/${done.id}`} className="btn">View household</Link>
+            <button className="btn" onClick={another}>Register another household</button>
+          </div>
+        </section>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <PageHeader back={{ to: '/households', label: 'Households' }} title="Register household" sub="Enter the household details and its head. Other members are added afterwards." />
+      <form className="panel form" onSubmit={submit} noValidate>
+        {formErr && <p className="note error" role="alert">{formErr}</p>}
+        {dup?.id && <p className="note warn" role="alert">Already registered: <Link to={`/households/${dup.id}`} className="link">household {dup.id}</Link>.</p>}
+        <HouseholdFields form={form} set={set} errors={errors} />
+        <hr className="rule" />
+        <fieldset className="choice-set">
+          <legend>Household head</legend>
+          <label className="choice"><input type="radio" name="head-mode" checked={mode === 'new'} onChange={() => setMode('new')} /> New resident</label>
+          <label className="choice"><input type="radio" name="head-mode" checked={mode === 'existing'} onChange={() => setMode('existing')} /> Resident who is already registered</label>
+        </fieldset>
+        {errors.head && <p className="field-error" role="alert">{errors.head}</p>}
+        {mode === 'new' ? (
+          <PersonFields form={head} onChange={(k, v) => setHead((x) => ({ ...x, [k]: v }))} errors={errors} prefix="head." hideContact />
+        ) : (
+          <RecordPicker
+            label="Registered resident"
+            query="listResidents"
+            value={picked}
+            onChange={setPicked}
+            describe={(r) => [`${r.fullName} (${r.id})`, `Household ${r.householdId}, Purok ${r.purok}`]}
+            placeholder="Search by name or resident ID"
+            hint="This resident moves into the new household as its head."
+          />
+        )}
+        <div className="row end">
+          <Link to="/households" className="btn ghost">Cancel</Link>
+          <button className="btn primary" disabled={busy}>{busy ? 'Saving…' : 'Register household'}</button>
+        </div>
+      </form>
+    </>
+  )
+}

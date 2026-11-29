@@ -85,6 +85,70 @@ export async function listMembers({ id }) {
 
 /* 2.2.1 / 2.2.2 Register a household together with its head. The head is either a new resident
    (`head`: the personal details) or a resident who is already registered (`headId`). */
+export async function createHousehold(body = {}, user) {
+  const v = readHousehold(body)
+  const errors = checkHousehold(v)
+  const existingHeadId = clean(body.headId)
+  const hasNewHead = body.head && typeof body.head === 'object'
+  let head = null
+
+  if (existingHeadId && hasNewHead) errors.head = 'Choose one: a registered resident or a new resident.'
+  else if (hasNewHead) {
+    head = readPerson(body.head)
+    // One contact number per household: a new head without their own number uses the household's.
+    if (!head.contact) head.contact = v.contact
+    for (const [k, msg] of Object.entries(checkPerson(head))) errors[`head.${k}`] = msg
+  } else if (!existingHeadId) errors.head = 'Choose the household head, or enter the head’s details.'
+  if (Object.keys(errors).length) throw new ApiError(FIX, 422, errors)
+
+  return sequelize.transaction(async (transaction) => {
+    await assertNoDuplicateHousehold(v, null, transaction)
+    const now = new Date()
+    const id = await nextSerial('HH', Household, transaction)
+
+    let headId = existingHeadId
+    if (head) {
+      try {
+        await assertNotDuplicate(head, null, transaction)
+      } catch (err) {
+        // Show the duplicate message on the head's fields.
+        if (err instanceof ApiError && err.status === 409) {
+          err.fields = { 'head.firstName': err.fields.firstName, 'head.lastName': err.fields.lastName, 'head.birthDate': err.fields.birthDate }
+        }
+        throw err
+      }
+      headId = await nextSerial('RES', Resident, transaction)
+    } else {
+      const r = await Resident.findByPk(headId, { transaction, lock: transaction.LOCK.UPDATE })
+      if (!r) throw new ApiError(FIX, 422, { head: 'This resident does not exist.' })
+      const headed = await Household.findOne({ where: { headId }, transaction })
+      if (headed) throw new ApiError(FIX, 422, { head: `${fullName(r)} is already the head of household ${headed.id}.` })
+
+      // The resident moves out of the old household into the new one, as its head.
+      await Household.create({ id, headId, ...v, version: 1, createdBy: user.name, createdAt: now }, { transaction })
+      await writeAudit(transaction, {
+        residentId: headId,
+        action: 'reassign',
+        changes: { householdId: { from: r.householdId, to: id }, relationship: { from: r.relationship, to: 'Head' } },
+        user,
+      })
+      await r.update({ householdId: id, relationship: 'Head', version: r.version + 1, updatedBy: user.name, updatedAt: now }, { transaction })
+      return { id, headId }
+    }
+
+    // New head. The household row goes in first, because the resident row points to it.
+    await Household.create({ id, headId, ...v, version: 1, createdBy: user.name, createdAt: now }, { transaction })
+    const record = { ...head, id: headId, householdId: id, relationship: 'Head', version: 1, createdBy: user.name, createdAt: now }
+    await Resident.create(record, { transaction })
+    await writeAudit(transaction, {
+      residentId: headId,
+      action: 'create',
+      changes: Object.fromEntries([...PERSON_FIELDS, 'householdId', 'relationship'].map((f) => [f, { from: '', to: record[f] }])),
+      user,
+    })
+    return { id, headId }
+  })
+}
 
 /* 2.2.3 Edit an existing household. There is no delete (1.4.1).
    If the head changes, the old head becomes "Relative" and the new head becomes "Head", so the members'
