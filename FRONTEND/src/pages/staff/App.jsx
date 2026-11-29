@@ -7,6 +7,7 @@ import SecretarySidebar from '../../components/staff/secretary/SecretarySidebar.
 import Landing from './Landing.jsx'
 import Login from './Login.jsx'
 import ResidentRequest from './ResidentRequest.jsx'
+import Dashboard from '../secretary/SecretaryDashboard.jsx'
 import Requests from '../secretary/Requests.jsx'
 import RequestDetail from '../secretary/RequestDetail.jsx'
 import Residents from './Residents.jsx'
@@ -15,6 +16,7 @@ import { HouseholdDetail, HouseholdEdit, Households } from './Households.jsx'
 /* 1.4.1 / 2.3.1 Show only the navigation allowed for the signed-in account (Secretary or BHW).
    `perm` can be a list: the account needs any one of them. */
 const NAV = [
+  { to: '/dashboard', label: 'Dashboard', icon: 'dashboard', perm: ['cert:view', 'summary:view'] },
   { to: '/requests', label: 'Certification requests', icon: 'file', perm: 'cert:view' },
   { to: '/residents', label: 'Residents', icon: 'users', perm: 'resident:view' },
   { to: '/households', label: 'Households', icon: 'home', perm: 'household:view' },
@@ -29,6 +31,7 @@ function match(path, can) {
   if (a === 'login') return { open: true, el: <Login /> }
   if (a === 'request') return { open: true, el: <ResidentRequest key={path + window.location.hash} /> }
   // The same address shows the dashboard that fits the role.
+  if (a === 'dashboard') return { perm: 'cert:view', el: <Dashboard /> }
   if (a === 'requests') return b ? { perm: 'cert:view', el: <RequestDetail id={b} key={b} /> } : { perm: 'cert:view', el: <Requests /> }
   if (a === 'residents') {
     if (!b) return { perm: 'resident:view', el: <Residents key={window.location.hash} /> }
