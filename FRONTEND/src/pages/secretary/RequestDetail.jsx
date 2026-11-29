@@ -104,7 +104,7 @@ function ApplicantReview({ req }) {
 /* 1.2.2 / 1.2.2 Requirements and validation */
 function Requirements({ req, onChanged }) {
   const { can } = useAuth()
-  const editable = false
+  const editable = can('cert:manage') && req.status === 'under_review'
   return (
     <section className="panel" aria-labelledby="req-h">
       <div className="panel-head"><h2 id="req-h">Submitted requirements</h2></div>
