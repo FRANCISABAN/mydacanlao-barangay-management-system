@@ -39,10 +39,10 @@ export default function RequestDetail({ id }) {
         <div className="detail-main">
           <p>Applicant: {req.submitted.fullName} · Submitted: {fmtDate(req.submittedAt)}</p>
 
-
+          <Remarks req={req} onChanged={reload} />
         </div>
         <aside className="detail-side">
-
+          <StatusPanel req={req} problems={problems} validCount={validCount} onChanged={reload} />
         </aside>
       </div>
     </>
