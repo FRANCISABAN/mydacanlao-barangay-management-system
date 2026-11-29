@@ -142,6 +142,18 @@ function RegisterForm({ household: initialHousehold }) {
 }
 
 /* ---------------- 2.1.3 Edit a resident ---------------- */
+export function ResidentEdit({ id }) {
+  const { data: r, error, reload } = useQuery('getResident', { id })
+  if (error) return <ErrorState error={error} onRetry={reload} back="/residents" />
+  if (!r) return <Loading />
+  return (
+    <>
+      <PageHeader back={{ to: `/residents?open=${id}`, label: r.fullName }} title="Edit resident" sub={`${r.id}. Check the changes before saving.`} />
+      {/* A new version means somebody saved first: the form starts again from the latest data. */}
+      <EditForm key={r.version} r={r} reload={reload} />
+    </>
+  )
+}
 
 function EditForm({ r, reload }) {
   const [form, setForm] = useState(() => ({
