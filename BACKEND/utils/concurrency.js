@@ -1,6 +1,6 @@
 import { ApiError } from './ApiError.js'
 
-// 2.2.6 Update conflict detection. Every editable record has a `version` that goes up by one on each
+// 2.2.3 Update conflict detection. Every editable record has a `version` that goes up by one on each
 // save. The edit form sends the version it loaded; if the record has changed since, nothing is saved.
 // Call this after loading the row with a lock (SELECT ... FOR UPDATE), so two saves cannot both pass.
 export function assertFresh(record, version, label) {

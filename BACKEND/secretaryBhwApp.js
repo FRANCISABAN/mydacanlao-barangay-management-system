@@ -3,7 +3,7 @@ import cors from 'cors'
 import helmet from 'helmet'
 import morgan from 'morgan'
 import { env } from './config/index.js'
-import { connectDB } from './config/db.js'
+import { connectDB } from './config/secretaryBhwDb.js'
 import './models/index.js' // registers every model before connectDB() creates the tables
 import routes from './routes/index.js'
 import { emailEnabled } from './services/emailService.js'

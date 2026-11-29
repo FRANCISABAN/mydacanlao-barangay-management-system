@@ -1,4 +1,4 @@
-import { sequelize } from '../config/db.js'
+import { sequelize } from '../config/secretaryBhwDb.js'
 import Counter from './Counter.js'
 import User from './User.js'
 import Household from './Household.js'

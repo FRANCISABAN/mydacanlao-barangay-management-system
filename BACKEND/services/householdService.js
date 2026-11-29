@@ -26,7 +26,7 @@ async function assertNoDuplicateHousehold(v, excludeId, transaction) {
   }
 }
 
-/* 2.2.3 / 2.2.4 Paginated list. Search by household ID, head name, or address; filter by purok. */
+/* 2.2.3 / 2.2.2 Paginated list. Search by household ID, head name, or address; filter by purok. */
 export async function listHouseholds({ q, purok, page, pageSize } = {}) {
   const paging = parsePaging({ page, pageSize })
   if (purok && !PUROKS.includes(Number(purok))) throw new ApiError('Unknown purok.', 422)
@@ -86,7 +86,7 @@ export async function listMembers({ id }) {
 /* 2.2.1 / 2.2.2 Register a household together with its head. The head is either a new resident
    (`head`: the personal details) or a resident who is already registered (`headId`). */
 
-/* 2.2.6 Edit an existing household. There is no delete (1.4.2).
+/* 2.2.3 Edit an existing household. There is no delete (1.4.1).
    If the head changes, the old head becomes "Relative" and the new head becomes "Head", so the members'
    roles stay consistent with the household record. */
 export async function updateHousehold({ id, version, headId, address, purok, tenure, contact }, user) {

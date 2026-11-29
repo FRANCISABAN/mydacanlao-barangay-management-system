@@ -10,7 +10,7 @@ import ResidentRequest from './ResidentRequest.jsx'
 import Requests from '../secretary/Requests.jsx'
 import RequestDetail from '../secretary/RequestDetail.jsx'
 
-/* 1.4.2 / 2.3.2 Show only the navigation allowed for the signed-in account (Secretary or BHW).
+/* 1.4.1 / 2.3.1 Show only the navigation allowed for the signed-in account (Secretary or BHW).
    `perm` can be a list: the account needs any one of them. */
 const NAV = [
   { to: '/requests', label: 'Certification requests', icon: 'file', perm: 'cert:view' },

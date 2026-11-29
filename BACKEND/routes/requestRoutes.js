@@ -9,7 +9,7 @@ const router = Router()
 // Public: resident submits a request (multipart form with the uploaded requirements)
 router.post('/', submitLimiter, upload.any(), ctrl.submit)
 
-// Everything below needs a logged-in Secretary (1.4.2)
+// Everything below needs a logged-in Secretary (1.4.1)
 router.use(authenticate)
 router.get('/', authorize('cert:view'), ctrl.list) // 1.1.1 / 1.1.2
 router.get('/:id', authorize('cert:view'), ctrl.get) // 1.1.1 / 1.2.1

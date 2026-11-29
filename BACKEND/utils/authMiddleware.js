@@ -23,7 +23,7 @@ export const authenticate = asyncHandler(async (req, res, next) => {
   next()
 })
 
-// 1.4.2 Permission check, same permission names the frontend uses.
+// 1.4.1 Permission check, same permission names the frontend uses.
 export const authorize = (perm) => (req, res, next) => {
   if (!req.user?.perms.includes(perm)) {
     return next(new ApiError('Your account does not have permission to do this.', 403))

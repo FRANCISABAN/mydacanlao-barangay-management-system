@@ -1,8 +1,8 @@
 import { DataTypes } from 'sequelize'
-import { sequelize } from '../config/db.js'
+import { sequelize } from '../config/secretaryBhwDb.js'
 import { VALIDATION_KEYS } from '../config/constants.js'
 
-// 1.2.2 / 1.2.3 One required document of a request: the uploaded file and the review result.
+// 1.2.2 / 1.2.2 One required document of a request: the uploaded file and the review result.
 // file_stored_name is the random file name on disk and is never sent to the client.
 export default sequelize.define('RequestRequirement', {
   id: { type: DataTypes.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },

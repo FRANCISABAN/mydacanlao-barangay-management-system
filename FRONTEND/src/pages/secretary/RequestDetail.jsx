@@ -101,7 +101,7 @@ function ApplicantReview({ req }) {
   )
 }
 
-/* 1.2.2 / 1.2.3 Requirements and validation */
+/* 1.2.2 / 1.2.2 Requirements and validation */
 function Requirements({ req, onChanged }) {
   const { can } = useAuth()
   const editable = false
@@ -226,7 +226,7 @@ function RequirementRow({ req, item, editable, onChanged }) {
   )
 }
 
-/* 1.1.4 Remarks */
+/* 1.1.3 Remarks */
 function Remarks({ req, onChanged }) {
   const { can } = useAuth()
   const [text, setText] = useState('')
@@ -276,7 +276,7 @@ function Remarks({ req, onChanged }) {
   )
 }
 
-/* 1.1.3 / 1.2.4 Status and incomplete requirement handling */
+/* 1.1.3 / 1.2.2 Status and incomplete requirement handling */
 function StatusPanel({ req, problems, validCount, onChanged }) {
   const { can } = useAuth()
   const [target, setTarget] = useState(null)

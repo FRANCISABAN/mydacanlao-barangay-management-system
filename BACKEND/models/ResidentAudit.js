@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize'
-import { sequelize } from '../config/db.js'
+import { sequelize } from '../config/secretaryBhwDb.js'
 
-// 2.1.5 Audit trail of resident records: what changed (previous and new values), who did it, and when.
+// 2.1.3 Audit trail of resident records: what changed (previous and new values), who did it, and when.
 // `changes` holds JSON text: { fieldName: { from, to } }.
 export default sequelize.define('ResidentAudit', {
   id: { type: DataTypes.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },

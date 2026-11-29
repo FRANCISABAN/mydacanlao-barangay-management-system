@@ -1,9 +1,9 @@
 import { DataTypes } from 'sequelize'
-import { sequelize } from '../config/db.js'
+import { sequelize } from '../config/secretaryBhwDb.js'
 import { VERIFICATION_KEYS } from '../config/constants.js'
 
 // Records are created by the BHW (2.1.1), by the seed script, or through household registration (2.2.1).
-// The Secretary can only read them (1.4.2).
+// The Secretary can only read them (1.4.1).
 export default sequelize.define('Resident', {
   id: { type: DataTypes.STRING(20), primaryKey: true }, // RES-001
   firstName: { type: DataTypes.STRING(80), allowNull: false },
@@ -23,7 +23,7 @@ export default sequelize.define('Resident', {
   verifiedBy: { type: DataTypes.STRING(100), allowNull: true },
   verifiedAt: { type: DataTypes.DATE, allowNull: true },
 
-  // 2.1.5 Who registered / last changed the record. `version` goes up by 1 on every save (conflict detection).
+  // 2.1.3 Who registered / last changed the record. `version` goes up by 1 on every save (conflict detection).
   version: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 1 },
   createdBy: { type: DataTypes.STRING(100), allowNull: true },
   createdAt: { type: DataTypes.DATE, allowNull: true },

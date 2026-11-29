@@ -2,7 +2,7 @@
 // WARNING: this deletes everything in the database named in DB_NAME.
 import bcrypt from 'bcryptjs'
 import { env } from '../config/index.js'
-import { connectDB } from '../config/db.js'
+import { connectDB } from '../config/secretaryBhwDb.js'
 import {
   sequelize, Counter, User, Household, Resident, CertificationRequest, RequestRequirement, RequestRemark,
 } from '../models/index.js'

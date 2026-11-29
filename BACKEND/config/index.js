@@ -36,7 +36,7 @@ export const env = {
     password: process.env.SEED_PASSWORD || 'ChangeMe123!',
     name: 'Maria L. Santos',
   },
-  // Barangay Health Worker account (2.3.2). Created by `npm run seed` or `npm run add-bhw`.
+  // Barangay Health Worker account (2.3.1). Created by `npm run seed` or `npm run add-bhw`.
   seedBhw: {
     username: (process.env.SEED_BHW_USERNAME || 'bhw').trim().toLowerCase(),
     password: process.env.SEED_BHW_PASSWORD || 'ChangeMe123!',

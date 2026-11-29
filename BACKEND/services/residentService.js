@@ -22,7 +22,7 @@ export const nameWhere = (words) =>
     return { [Op.or]: [{ firstName: like }, { middleName: like }, { lastName: like }, { id: like }, { householdId: like }] }
   })
 
-// 2.1.5 One line in the audit trail. Must run inside the same transaction as the change it records.
+// 2.1.3 One line in the audit trail. Must run inside the same transaction as the change it records.
 export const writeAudit = (transaction, { residentId, action, changes, user }) =>
   ResidentAudit.create(
     { residentId, action, changes: JSON.stringify(changes), userId: user.id, performedBy: user.name, performedAt: new Date() },
@@ -46,7 +46,7 @@ export async function assertNotDuplicate(v, excludeId, transaction) {
 
 const FIX = 'Fix the highlighted fields and save again.'
 
-/* 2.1.3 / 2.1.4 Paginated list. Search by name, resident ID, or household ID; filter by purok,
+/* 2.1.3 / 2.1.2 Paginated list. Search by name, resident ID, or household ID; filter by purok,
    household, or verification status. */
 export async function listResidents({ q, purok, householdId, verification, page, pageSize } = {}) {
   const paging = parsePaging({ page, pageSize })
@@ -84,12 +84,12 @@ export async function getResident({ id }) {
   return { ...toResident(r, hh), isHead: hh?.headId === r.id }
 }
 
-/* 2.1.1 / 2.1.2 / 2.2.5 Register a resident in an existing household. */
+/* 2.1.1 / 2.1.2 / 2.2.3 Register a resident in an existing household. */
 
-/* 2.1.5 Edit an existing resident. The household is not changed here (see reassignResident). */
+/* 2.1.3 Edit an existing resident. The household is not changed here (see reassignResident). */
 
 /* 2.1.2 Record the verification result, the remarks, and who recorded it. */
 
-/* 2.2.5 Move a resident to another household (a transfer). */
+/* 2.2.3 Move a resident to another household (a transfer). */
 
-/* 2.1.5 The audit trail of one resident, newest first. */
+/* 2.1.3 The audit trail of one resident, newest first. */

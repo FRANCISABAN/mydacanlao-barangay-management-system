@@ -6,7 +6,7 @@ const router = Router()
 router.use(authenticate)
 
 // Each route names the permission it needs (config/roles.js). The Secretary only has resident:view,
-// so every write below answers 403 for the Secretary (1.4.2). The BHW can do all of them (2.3.2).
+// so every write below answers 403 for the Secretary (1.4.1). The BHW can do all of them (2.3.1).
 
 router.delete('/:id', forbid('Resident records cannot be deleted.'))
 

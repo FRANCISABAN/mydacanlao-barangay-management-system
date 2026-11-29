@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize'
-import { sequelize } from '../config/db.js'
+import { sequelize } from '../config/secretaryBhwDb.js'
 
-// 1.1.4 A remark tied to the request and the reviewer who wrote it.
+// 1.1.3 A remark tied to the request and the reviewer who wrote it.
 export default sequelize.define('RequestRemark', {
   id: { type: DataTypes.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
   requestId: { type: DataTypes.STRING(20), allowNull: false },
