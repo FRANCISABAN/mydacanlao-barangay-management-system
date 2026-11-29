@@ -9,6 +9,7 @@ import { toast } from '../../lib/staff/toast.js'
 import { announceChange } from '../../lib/staff/dataEvents.js'
 import { checkVerification, clean } from '../../lib/staff/validators.js'
 import { Empty, ErrorState, Field, Icon, Link, Loading, Modal, PageHeader, Pagination, SearchBox, VerificationBadge } from '../../components/staff/ui.jsx'
+import { MoveResidentModal } from '../../components/staff/MoveResident.jsx'
 
 /* 2.1.3 / 2.1.2 Resident records: list with pagination, search, and filters. Details open in a window.
    The Secretary sees the same list read-only; the BHW also gets register, edit, verify, and move. */
@@ -124,6 +125,7 @@ function ResidentModal({ id, onClose, onChanged }) {
         footer={
           <>
             <button className="btn ghost" onClick={onClose}>Close</button>
+            {r && can('household:assign') && <button className="btn" onClick={() => setMoving(true)}>Change household</button>}
             {r && can('resident:edit') && <Link to={`/residents/${r.id}/edit`} className="btn primary" onClick={onClose}><Icon name="edit" size={16} /> Edit resident</Link>}
           </>
         }
@@ -158,6 +160,7 @@ function ResidentModal({ id, onClose, onChanged }) {
           </>
         )}
       </Modal>
+      {moving && r && <MoveResidentModal resident={r} onClose={() => setMoving(false)} onMoved={refresh} />}
     </>
   )
 }

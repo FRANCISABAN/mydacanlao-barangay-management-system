@@ -163,6 +163,42 @@ export async function verifyResident({ id, status, remarks }, user) {
 }
 
 /* 2.2.3 Move a resident to another household (a transfer). */
+export async function reassignResident({ id, householdId, relationship, version }, user) {
+  const target = clean(householdId)
+  const rel = clean(relationship)
+  const errors = {}
+  if (!target) errors.householdId = 'Select the household to move this resident to.'
+  const relErr = checkRelationship(rel)
+  if (relErr) errors.relationship = relErr
+  if (Object.keys(errors).length) throw new ApiError(FIX, 422, errors)
+
+  return sequelize.transaction(async (transaction) => {
+    const r = await Resident.findByPk(id, { transaction, lock: transaction.LOCK.UPDATE })
+    if (!r) throw new ApiError('Resident not found.', 404)
+    if (version !== undefined && version !== null && version !== '') assertFresh(r, version, 'This resident record')
+    if (r.householdId === target) throw new ApiError(FIX, 422, { householdId: 'The resident already belongs to this household.' })
+
+    const to = await Household.findByPk(target, { transaction })
+    if (!to) throw new ApiError(FIX, 422, { householdId: 'This household does not exist.' })
+
+    const headed = await Household.findOne({ where: { headId: r.id }, transaction })
+    if (headed) {
+      throw new ApiError(
+        `${fullName(r)} is the head of household ${headed.id}. Choose a new head for that household first (Households > Edit), then move this resident.`,
+        422,
+        { householdId: 'This resident is the head of their current household.' },
+      )
+    }
+
+    const changes = {
+      householdId: { from: r.householdId, to: target },
+      relationship: { from: r.relationship, to: rel },
+    }
+    await r.update({ householdId: target, relationship: rel, version: r.version + 1, updatedBy: user.name, updatedAt: new Date() }, { transaction })
+    await writeAudit(transaction, { residentId: id, action: 'reassign', changes, user })
+    return { ok: true, householdId: target, version: r.version }
+  })
+}
 
 /* 2.1.3 The audit trail of one resident, newest first. */
 export async function getHistory({ id }) {

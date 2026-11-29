@@ -13,6 +13,7 @@ router.get('/:id', authorize('resident:view'), ctrl.get) // 2.1.3
 router.get('/:id/history', authorize('resident:edit'), ctrl.history) // 2.1.3 audit trail
 router.put('/:id', authorize('resident:edit'), ctrl.update) // 2.1.3
 router.patch('/:id/verification', authorize('resident:verify'), ctrl.verify) // 2.1.2
+router.patch('/:id/household', authorize('household:assign'), ctrl.reassign) // 2.2.3
 
 router.delete('/:id', forbid('Resident records cannot be deleted.'))
 

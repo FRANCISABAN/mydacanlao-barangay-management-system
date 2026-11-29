@@ -11,6 +11,7 @@ import { checkHousehold, checkPerson, readHousehold, readPerson } from '../../li
 import { Empty, ErrorState, Field, Icon, Link, Loading, PageHeader, Pagination, SearchBox } from '../../components/staff/ui.jsx'
 import { RecordPicker } from '../../components/staff/Picker.jsx'
 import { PersonFields, emptyPerson } from '../../components/staff/PersonFields.jsx'
+import { MoveResidentModal } from '../../components/staff/MoveResident.jsx'
 
 const FIX = 'Fix the highlighted fields and try again.'
 
@@ -139,6 +140,7 @@ export function HouseholdDetail({ id }) {
           </table>
         </div>
       </section>
+      {moving && <MoveResidentModal resident={moving} onClose={() => setMoving(null)} onMoved={reload} />}
     </>
   )
 }
