@@ -114,6 +114,34 @@ export async function createResident(body = {}, user) {
 }
 
 /* 2.1.3 Edit an existing resident. The household is not changed here (see reassignResident). */
+export async function updateResident({ id, version, ...body }, user) {
+  return sequelize.transaction(async (transaction) => {
+    const r = await Resident.findByPk(id, { transaction, lock: transaction.LOCK.UPDATE })
+    if (!r) throw new ApiError('Resident not found.', 404)
+    assertFresh(r, version, 'This resident record')
+
+    const hh = await Household.findByPk(r.householdId, { transaction })
+    const isHead = hh?.headId === r.id // the head's relationship stays "Head"
+    const values = readPerson(body)
+    const errors = checkPerson(values)
+    let relationship = r.relationship
+    if (!isHead) {
+      relationship = clean(body.relationship)
+      const relErr = checkRelationship(relationship)
+      if (relErr) errors.relationship = relErr
+    }
+    if (Object.keys(errors).length) throw new ApiError(FIX, 422, errors)
+    await assertNotDuplicate(values, r.id, transaction)
+
+    const next = { ...values, relationship }
+    const changes = diffFields(r.get({ plain: true }), next, [...PERSON_FIELDS, 'relationship'])
+    if (!Object.keys(changes).length) return { ok: true, changed: false, version: r.version }
+
+    await r.update({ ...next, version: r.version + 1, updatedBy: user.name, updatedAt: new Date() }, { transaction })
+    await writeAudit(transaction, { residentId: id, action: 'update', changes, user })
+    return { ok: true, changed: true, version: r.version }
+  })
+}
 
 /* 2.1.2 Record the verification result, the remarks, and who recorded it. */
 export async function verifyResident({ id, status, remarks }, user) {
@@ -137,3 +165,11 @@ export async function verifyResident({ id, status, remarks }, user) {
 /* 2.2.3 Move a resident to another household (a transfer). */
 
 /* 2.1.3 The audit trail of one resident, newest first. */
+export async function getHistory({ id }) {
+  if (!(await Resident.count({ where: { id } }))) throw new ApiError('Resident not found.', 404)
+  const rows = await ResidentAudit.findAll({ where: { residentId: id }, order: [['performedAt', 'DESC'], ['id', 'DESC']], limit: 50 })
+  const parse = (text) => {
+    try { return JSON.parse(text) } catch { return {} }
+  }
+  return rows.map((a) => ({ id: a.id, action: a.action, changes: parse(a.changes), performedBy: a.performedBy, performedAt: a.performedAt }))
+}

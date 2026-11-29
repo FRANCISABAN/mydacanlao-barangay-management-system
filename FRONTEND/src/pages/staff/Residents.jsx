@@ -124,6 +124,7 @@ function ResidentModal({ id, onClose, onChanged }) {
         footer={
           <>
             <button className="btn ghost" onClick={onClose}>Close</button>
+            {r && can('resident:edit') && <Link to={`/residents/${r.id}/edit`} className="btn primary" onClick={onClose}><Icon name="edit" size={16} /> Edit resident</Link>}
           </>
         }
       >
@@ -153,6 +154,7 @@ function ResidentModal({ id, onClose, onChanged }) {
             </dl>
             {!can('resident:edit') && <p className="note">Resident records cannot be edited from this account.</p>}
             {can('resident:verify') && <VerifyPanel key={`${r.verificationStatus}|${r.verifiedAt}`} r={r} onSaved={refresh} />}
+            {can('resident:edit') && <History id={r.id} stamp={`${r.version}|${r.verifiedAt}|${r.householdId}`} />}
           </>
         )}
       </Modal>
@@ -209,3 +211,29 @@ function VerifyPanel({ r, onSaved }) {
 }
 
 /* 2.1.3 Audit trail: what changed, who changed it, and when. */
+function History({ id, stamp }) {
+  const { data, error } = useQuery('getResidentHistory', { id, stamp })
+  return (
+    <section className="subpanel" aria-labelledby={`hist-${id}`}>
+      <h3 id={`hist-${id}`}>Change history</h3>
+      {error ? <p className="field-error" role="alert">{error.message}</p> : !data ? <Loading /> : data.length === 0 ? (
+        <p className="muted small">No recorded changes yet.</p>
+      ) : (
+        <ol className="history">
+          {data.map((a) => (
+            <li key={a.id}>
+              <div><strong>{ACTIONS[a.action] ?? a.action}</strong> <span className="muted small">by {a.performedBy}, {fmtDateTime(a.performedAt)}</span></div>
+              {a.action !== 'create' && (
+                <ul>
+                  {Object.entries(a.changes).map(([k, c]) => (
+                    <li key={k} className="small">{FIELD_LABELS[k] ?? k}: <span className="muted">{showValue(k, c.from)}</span> → <strong>{showValue(k, c.to)}</strong></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  )
+}
