@@ -1,14 +1,15 @@
-import StaffSidebar from '../../components/staff/StaffSidebar.jsx'
 import { useEffect } from 'react'
 import { useAuth } from '../../lib/staff/auth.js'
 import { go, parseHash, useHash } from '../../lib/staff/router.js'
 import { attachDesignEffects } from '../../lib/staff/designEffects.js'
 import { Icon, Link, Toaster } from '../../components/staff/ui.jsx'
 import SecretarySidebar from '../../components/staff/secretary/SecretarySidebar.jsx'
+import BHWSidebar from '../../components/bhw/BHWSidebar.jsx'
 import Landing from './Landing.jsx'
 import Login from './Login.jsx'
 import ResidentRequest from './ResidentRequest.jsx'
 import Dashboard from '../secretary/SecretaryDashboard.jsx'
+import BhwDashboard from '../bhw/BHWDashboard.jsx'
 import Requests from '../secretary/Requests.jsx'
 import RequestDetail from '../secretary/RequestDetail.jsx'
 import Residents from './Residents.jsx'
@@ -33,7 +34,7 @@ function match(path, can) {
   if (a === 'login') return { open: true, el: <Login /> }
   if (a === 'request') return { open: true, el: <ResidentRequest key={path + window.location.hash} /> }
   // The same address shows the dashboard that fits the role.
-  if (a === 'dashboard') return { perm: 'cert:view', el: <Dashboard /> }
+  if (a === 'dashboard') return can('cert:view') ? { perm: 'cert:view', el: <Dashboard /> } : { perm: 'summary:view', el: <BhwDashboard /> }
   if (a === 'requests') return b ? { perm: 'cert:view', el: <RequestDetail id={b} key={b} /> } : { perm: 'cert:view', el: <Requests /> }
   if (a === 'residents') {
     if (!b) return { perm: 'resident:view', el: <Residents key={window.location.hash} /> }
@@ -97,7 +98,9 @@ export default function App() {
 
   return (
     <div className="shell">
-      <StaffSidebar auth={auth} path={path} nav={NAV} allowed={allowed} />
+      {auth.can('cert:view')
+        ? <SecretarySidebar auth={auth} path={path} nav={NAV} allowed={allowed} />
+        : <BHWSidebar auth={auth} path={path} nav={NAV} allowed={allowed} />}
       <main className="main">
         {!route ? (
           <Restricted title="Page not found" text="This page does not exist." />

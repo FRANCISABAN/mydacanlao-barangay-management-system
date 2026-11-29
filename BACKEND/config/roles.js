@@ -12,7 +12,11 @@ export const ROLES = {
   },
   bhw: {
     label: 'Barangay Health Worker',
-    perms: ['resident:view', 'resident:create', 'resident:edit', 'resident:verify', 'household:view', 'household:create', 'household:edit', 'household:assign'],
+    perms: [
+      'summary:view',
+      'resident:view', 'resident:create', 'resident:edit', 'resident:verify',
+      'household:view', 'household:create', 'household:edit', 'household:assign',
+    ],
   },
 }
 

@@ -25,7 +25,7 @@ export default function Login() {
     try {
       const user = await login({ username: form.username.trim(), password: form.password })
       toast(`Logged in as ${user.label}.`)
-      go(user.role === 'secretary' ? '/dashboard' : '/residents/new')
+      go('/dashboard')
     } catch (err) {
       setFormErr(err.message)
       setBusy(false)

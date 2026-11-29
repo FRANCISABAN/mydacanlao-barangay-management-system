@@ -8,8 +8,8 @@ import {
 } from '../models/index.js'
 import { HOUSEHOLDS, REQUESTS, RESIDENTS } from './seedData.js'
 
-if (env.isProd && (!process.env.SEED_PASSWORD)) {
-  console.error('Set SEED_PASSWORD before seeding in production.')
+if (env.isProd && (!process.env.SEED_PASSWORD || !process.env.SEED_BHW_PASSWORD)) {
+  console.error('Set SEED_PASSWORD and SEED_BHW_PASSWORD before seeding in production.')
   process.exit(1)
 }
 
@@ -73,7 +73,14 @@ await User.create({
   passwordHash: await bcrypt.hash(env.seed.password, 10),
 })
 
+await User.create({
+  username: env.seedBhw.username,
+  name: env.seedBhw.name,
+  role: 'bhw',
+  passwordHash: await bcrypt.hash(env.seedBhw.password, 10),
+})
 
 console.log(`Seeded ${HOUSEHOLDS.length} households, ${RESIDENTS.length} residents, ${REQUESTS.length} requests.`)
 console.log(`Secretary login: ${env.seed.username} / ${env.isProd ? '(from SEED_PASSWORD)' : env.seed.password}`)
+console.log(`BHW login:       ${env.seedBhw.username} / ${env.isProd ? '(from SEED_BHW_PASSWORD)' : env.seedBhw.password}`)
 await sequelize.close()
