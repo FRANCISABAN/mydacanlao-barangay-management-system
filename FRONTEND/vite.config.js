@@ -1,3 +1,4 @@
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -9,16 +10,18 @@ export default defineConfig({
         index: 'index.html',
         student: 'student.html',
         sk: 'sk.html',
-        secretary: 'secretary.html',
-        bhw: 'bhw.html'
-      }
+        staff: 'staff.html',
+      },
     },
   },
   server: {
     port: 5173,
     strictPort: true,
     proxy: {
+      // Secretary and BHW backend
       '/api': 'http://localhost:5000',
+
+      // Student and SK backend
       '/backend': {
         target: 'http://127.0.0.1:3000',
         changeOrigin: true,

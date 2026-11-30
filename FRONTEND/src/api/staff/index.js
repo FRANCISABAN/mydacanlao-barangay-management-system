@@ -1,6 +1,6 @@
 // Real API. Every export calls one backend endpoint (noted above each function) and keeps the same
 // arguments and return shapes the pages already use, so the pages need very few changes.
-import { http, httpBlob, qs, ApiError } from './http'
+import { http, httpBlob, qs, ApiError } from './http.js'
 
 export { ApiError }
 
@@ -23,17 +23,17 @@ export const getRequest = ({ id }) => http(`/certification-requests/${enc(id)}`)
 // fetched as a Blob; the page turns it into an object URL for the preview). `url` is file.url from getRequest.
 export const getRequirementFile = ({ url }) => httpBlob(url.replace(/^\/api/, ''))
 
-/* ---------- 1.1.3 / 1.2.4 Status management ---------- */
+/* ---------- 1.1.3 / 1.2.2 Status management ---------- */
 // PATCH /api/certification-requests/:id/status   body: { status, remark? }
 export const updateRequestStatus = ({ id, status, remark }) =>
   http(`/certification-requests/${enc(id)}/status`, { method: 'PATCH', body: { status, remark } })
 
-/* ---------- 1.1.4 Remarks ---------- */
+/* ---------- 1.1.3 Remarks ---------- */
 // POST /api/certification-requests/:id/remarks   body: { text }
 export const addRemark = ({ id, text }) =>
   http(`/certification-requests/${enc(id)}/remarks`, { method: 'POST', body: { text } })
 
-/* ---------- 1.2.3 Requirement validation ---------- */
+/* ---------- 1.2.2 Requirement validation ---------- */
 // PUT /api/certification-requests/:id/requirements/:name/validation   body: { status, remarks }
 export const validateRequirement = ({ id, name, status, remarks }) =>
   http(`/certification-requests/${enc(id)}/requirements/${enc(name)}/validation`, { method: 'PUT', body: { status, remarks } })

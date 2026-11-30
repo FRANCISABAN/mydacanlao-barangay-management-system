@@ -20,3 +20,10 @@ export async function getSummary() {
 
 /* 2.3.1 BHW dashboard: total residents and households, plus how many residents are in each verification state.
    Always counted from the database, so the numbers are current right after a record is created or changed. */
+export async function getBhwSummary() {
+  const [residents, households] = await Promise.all([Resident.count(), Household.count()])
+  const rows = await Resident.findAll({ attributes: ['verificationStatus', [fn('COUNT', col('id')), 'n']], group: ['verificationStatus'], raw: true })
+  const verification = Object.fromEntries(VERIFICATION_KEYS.map((k) => [k, 0]))
+  rows.forEach((r) => { verification[r.verificationStatus] = Number(r.n) })
+  return { residents, households, verification }
+}

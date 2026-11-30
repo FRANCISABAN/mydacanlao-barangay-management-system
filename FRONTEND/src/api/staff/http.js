@@ -1,4 +1,4 @@
-import { clearSession, getToken } from '../lib/session'
+import { clearSession, getToken } from '../../lib/staff/session.js'
 
 export class ApiError extends Error {
   // data: the whole error body, so callers can read { conflict } or { duplicate } when the server sends them.
