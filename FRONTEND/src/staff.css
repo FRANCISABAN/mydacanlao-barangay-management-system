@@ -1865,3 +1865,101 @@ textarea { resize: vertical; }
   box-shadow: 0 14px 30px rgba(10, 40, 100, .36);
 }
 .landing-cta .btn.primary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ==========================================================================
+   Landing page palette (resident-facing): same colors as the student portal
+   navy hero, sun-yellow accents, royal blue, soft blue-white page, white cards
+   Everything is scoped to .lp, the wrapper in pages/staff/Landing.jsx, so the
+   staff pages, login, and the request form keep their current theme.
+   To try another palette, change the variables in the first block below.
+   ========================================================================== */
+.lp {
+  color: var(--ink);
+  --ink: #0d1b3d;
+  --muted: #5a6b8c;
+  --soft-text: #3a4a6b;
+  --blue: #1d4ed8;
+  --blue-mid: #1769ff;
+  --blue-deep: #0b2a6f;
+  --navy: #06173f;
+  --band-a: #dbe7ff;
+  --band-b: #e6eeff;
+  --band-c: #e6eeff;
+  --page: #f3f7ff;
+  --sky: #e6eeff;
+  --sky-strong: #d3e2f8;
+  --line: #dde5f5;
+  --line-strong: #b9cbee;
+  --shadow: 0 12px 30px rgba(11, 42, 111, .14);
+  --focus: #1769ff;
+  --sun: #fcd116;
+  --gold: #f5c542;
+  --red: #ce1126;
+}
+html:has(.lp), body:has(.lp) { background: #f3f7ff; }
+/* the navy hero band now reaches both screen edges (the page container was clipping it); content keeps its 1240px width */
+.lp .landing-home { max-width: none; padding-inline: calc(max(0px, (100% - 1240px) / 2) + clamp(20px, 5vw, 64px)); }
+
+/* top bar: navy, like the student landing */
+.lp .topbar-landing { background: rgba(6, 23, 63, .94); box-shadow: 0 8px 24px rgba(5, 15, 45, .35); }
+.lp .topbar .brand-link small { color: #9db4ee; }
+.lp .public-nav button { color: #cfdcff; }
+.lp .seal, .lp .topbar .seal { background: linear-gradient(135deg, #ffe27a, #fcd116); color: #0b2a6f; box-shadow: 0 0 0 3px rgba(252, 209, 22, .2); }
+
+/* buttons: royal blue is the main action, like the student "Apply" button */
+.lp .btn:hover:not(:disabled) { background: var(--sky); border-color: var(--line-strong); }
+.lp .btn.primary { background: #1769ff; border-color: transparent; color: #fff; font-weight: 700; box-shadow: 0 8px 20px rgba(23, 105, 255, .35); }
+.lp .btn.primary:hover:not(:disabled) { background: #2b7aff; border-color: transparent; box-shadow: 0 10px 24px rgba(23, 105, 255, .45); }
+.lp .landing-hero .btn:focus-visible, .lp .landing-cta .btn:focus-visible { outline-color: #fcd116; }
+
+/* hero: navy gradient with white text */
+.lp .landing-hero::before { background: radial-gradient(circle at 70% 40%, #1d4ed8, #0b2a6f 55%, #050f2d); }
+.lp .landing-hero h1 { color: #fff; }
+.lp .landing-hero h1 span { background: linear-gradient(110deg, #ffe27a, #fcd116 80%); background-clip: text; -webkit-text-fill-color: transparent; }
+.lp .landing-hero .landing-eyebrow { display: inline-flex; padding: 4px 14px; border-radius: 20px; background: var(--sun); color: #0b2a6f; font-size: .88rem; letter-spacing: 0; text-transform: none; }
+.lp .landing-hero .landing-eyebrow > span { display: none; }
+.lp .hero-description { color: #cfdcff; }
+.lp .hero-points { color: #cfdcff; }
+.lp .hero-points b { color: #fcd116; }
+.lp .hero-secondary { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
+.lp .hero-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, .12); border-color: #fff; }
+.lp .hero-art::before { background: radial-gradient(circle, rgba(255, 255, 255, .16), transparent 70%); }
+.lp .hero-orbit { border-color: rgba(255, 255, 255, .2); }
+.lp .hero-document { border-color: rgba(252, 209, 22, .6); background: linear-gradient(155deg, #ffffff, #eaf1ff); box-shadow: 0 30px 70px rgba(0, 0, 0, .45), inset 0 1px #fff; }
+.lp .hero-document-top { color: #3a4a6b; }
+.lp .hero-document-rule { background: linear-gradient(90deg, #fcd116, rgba(252, 209, 22, .1)); }
+.lp .hero-document-kicker { color: #1d4ed8; }
+.lp .hero-document-line { background: rgba(11, 42, 111, .14); }
+.lp .hero-document-stamp { border-color: rgba(206, 17, 38, .55); color: rgba(206, 17, 38, .8); }
+.lp .hero-float { background: rgba(255, 255, 255, .96); border-color: transparent; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+
+/* services */
+.lp .landing-home .cert-card { border-left-color: #1d4ed8; box-shadow: 0 8px 22px rgba(11, 42, 111, .08); }
+.lp .landing-home .cert-card:hover { background: #f4f8ff; border-color: #b9cbee; border-left-color: var(--sun); box-shadow: var(--shadow); }
+
+/* how it works: navy numbers with a yellow numeral, like the student steps */
+.lp .process-step { border-color: var(--line); box-shadow: 0 8px 22px rgba(11, 42, 111, .08); }
+.lp .process-number { background: #0b2a6f; border-color: transparent; border-radius: 50%; color: var(--sun); }
+
+/* resident card (the only card in this section now): sun yellow, like the student portal card */
+.lp .landing-home .door-grid { grid-template-columns: 1fr; }
+.lp .landing-home .door { min-height: 240px; }
+.lp .landing-home .door:not(.dark) { background: linear-gradient(135deg, #ffe27a, #fcd116); border-color: transparent; color: #3a2d00; box-shadow: 0 18px 40px rgba(180, 140, 0, .25); }
+.lp .landing-home .door:not(.dark) h3 { color: #3a2d00; }
+.lp .landing-home .door:not(.dark) p { color: #4a3a00; }
+.lp .landing-home .door:not(.dark) .door-label { color: #0b2a6f; }
+.lp .landing-home .door:not(.dark) .btn { background: #0b2a6f; border-color: transparent; color: #fff; box-shadow: none; }
+.lp .landing-home .door:not(.dark) .btn:hover { background: #14409a; }
+.lp .landing-home .door:not(.dark) .btn:focus-visible { outline-color: #0b2a6f; }
+
+/* call to action: navy, like the SK portal card */
+.lp .landing-cta { background: linear-gradient(135deg, #0c1534, #0b2a6f); border-color: #2b3d78; box-shadow: 0 20px 44px rgba(5, 15, 45, .35); }
+.lp .landing-cta .landing-eyebrow { color: #fcd116; }
+.lp .landing-cta p:last-child { color: #cfdcff; }
+.lp .landing-cta .btn.primary { background: #f5c542; border-color: transparent; color: #0a1020; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.lp .landing-cta .btn.primary:hover:not(:disabled) { background: #ffd35a; color: #0a1020; box-shadow: 0 14px 30px rgba(0, 0, 0, .32); }
+
+/* section labels, counts, footer */
+.lp .landing-eyebrow, .lp .section-count { color: #1d4ed8; }
+.lp .landing-footer { background: #06173f; color: #9db4ee; }
+.lp .landing-footer p:last-child { color: #9db4ee; }

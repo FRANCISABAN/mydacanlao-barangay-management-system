@@ -28,7 +28,8 @@ app.js         entry point
 3. Ang default ng XAMPP ay user `root`, walang password, port `3306`. Iyon ang laman ng `.env.example`. Kung may password ang MySQL mo, ilagay sa `DB_PASSWORD`.
 4. Awtomatikong ginagawa ang database na `mydacanlao` kung wala pa. Makikita mo ito sa phpMyAdmin (`http://localhost/phpmyadmin`).
 
-Default seed login: `secretary` / `ChangeMe123!` at `bhw` / `ChangeMe123!` (palitan ang `SEED_PASSWORD` at `SEED_BHW_PASSWORD` sa `.env` bago mag-seed).
+Default seed login: `secretary` / `secretary123` at `bhw` / `bhw123` (palitan ang `SEED_PASSWORD` at `SEED_BHW_PASSWORD` sa `.env` bago mag-seed).
+Kung may database ka na at gusto mo lang palitan ang password ng dalawang account nang hindi binubura ang data, patakbuhin ang `npm run set-passwords` (ginagawa nitong `secretary123` at `bhw123`). Para pumili ng ibang password: `npm run set-passwords -- <secretary-password> <bhw-password>`.
 Ang `npm run seed` ay **binubura at ginagawang muli ang lahat ng table** sa database, kaya huwag gamitin kapag may totoong data na.
 
 Kapag `npm run dev` o `npm start` lang ang pinatakbo, ang mga table na wala pa ay awtomatikong ginagawa at hindi binubura ang laman ng mayroon na.

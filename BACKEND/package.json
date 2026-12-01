@@ -11,6 +11,7 @@
     "dev:staff": "nodemon secretaryBhwApp.js",
     "seed:staff": "node utils/seed.js",
     "add-bhw": "node utils/addBhw.js",
+    "set-passwords": "node utils/setPasswords.js",
     "test-email:staff": "node utils/testEmail.js"
   },
   "keywords": [],

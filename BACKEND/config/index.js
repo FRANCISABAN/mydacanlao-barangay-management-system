@@ -13,7 +13,7 @@ export const env = {
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD ?? '',
+    password: process.env.DB_PASSWORD ?? '88888888',
     name: process.env.DB_NAME || 'mydacanlao',
   },
   jwtSecret: process.env.JWT_SECRET || 'dev-only-secret-change-me',
@@ -33,13 +33,13 @@ export const env = {
   },
   seed: {
     username: process.env.SEED_USERNAME || 'secretary',
-    password: process.env.SEED_PASSWORD || 'ChangeMe123!',
+    password: process.env.SEED_PASSWORD || 'secretary123',
     name: 'Maria L. Santos',
   },
   // Barangay Health Worker account (2.3.1). Created by `npm run seed` or `npm run add-bhw`.
   seedBhw: {
     username: (process.env.SEED_BHW_USERNAME || 'bhw').trim().toLowerCase(),
-    password: process.env.SEED_BHW_PASSWORD || 'ChangeMe123!',
+    password: process.env.SEED_BHW_PASSWORD || 'bhw123',
     name: 'Juana R. Cruz',
   },
 }

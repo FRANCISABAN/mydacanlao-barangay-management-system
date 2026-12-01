@@ -19,7 +19,7 @@ export default function PublicBar({ landing = false }) {
           <button type="button" onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })}>How it works</button>
         </nav>
       )}
-      <Link to={signedIn ? '/dashboard' : '/login'} className="btn">{signedIn ? 'Open dashboard' : 'Staff log in'}</Link>
+      {signedIn && !landing && <Link to="/dashboard" className="btn">Open dashboard</Link>}
     </header>
   )
 }
