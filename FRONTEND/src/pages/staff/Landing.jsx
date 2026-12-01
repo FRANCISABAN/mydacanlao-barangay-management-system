@@ -1,5 +1,4 @@
 import { CERT_TYPES } from '../../lib/staff/constants.js'
-import { useAuth } from '../../lib/staff/auth.js'
 import { Link } from '../../components/staff/ui.jsx'
 import PublicBar from '../../components/staff/PublicBar.jsx'
 
@@ -13,9 +12,8 @@ function scrollToSection(id) {
 }
 
 export default function Landing() {
-  const { signedIn } = useAuth()
   return (
-    <>
+    <div className="lp">
       <PublicBar landing />
       <main className="landing landing-home">
         <section className="landing-hero" aria-labelledby="cert-h">
@@ -116,14 +114,6 @@ export default function Landing() {
               <p>Review certificate requirements and submit your details and supporting documents online.</p>
               <Link to="/request" className="btn primary">Request a certificate <span aria-hidden="true">→</span></Link>
             </div>
-            <div className="door dark secretary-door">
-              <span className="door-label">FOR BARANGAY STAFF</span>
-              <h3>Manage requests in one place.</h3>
-              <p>Review submitted requests, check documents, and manage resident records.</p>
-              <Link to={signedIn ? '/dashboard' : '/login'} className="btn">
-                {signedIn ? 'Open dashboard' : 'Staff log in'} <span aria-hidden="true">→</span>
-              </Link>
-            </div>
           </div>
         </section>
 
@@ -141,6 +131,6 @@ export default function Landing() {
         <p>Need help? Ask for assistance at the Barangay Hall.</p>
         <p>Pag Asenso Laban ko Angat Dacanlao</p>
       </footer>
-    </>
+    </div>
   )
 }

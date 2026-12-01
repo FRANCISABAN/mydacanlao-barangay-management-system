@@ -11,6 +11,7 @@ export default defineConfig({
         student: 'student.html',
         sk: 'sk.html',
         staff: 'staff.html',
+        staffLogin: 'staff-login.html',
       },
     },
   },
