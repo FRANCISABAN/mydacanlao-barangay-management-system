@@ -230,3 +230,529 @@
 .chips .chip {
     animation: none;
 }
+
+
+/* =========================================
+   WBS 3.1.7 - SCHOLARSHIP POSTING UI
+   ========================================= */
+
+.role-sk .sk-posting-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Scholarship form */
+
+.role-sk .sk-posting-form.card {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #dce5f2;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(25,65,130,.06);
+}
+
+/* Form header */
+
+.role-sk .sk-posting-header {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.role-sk .sk-posting-eyebrow {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 8px;
+}
+
+.role-sk .sk-posting-header h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #172e50;
+    margin: 0 0 6px;
+}
+
+.role-sk .sk-posting-header .mut {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Two-column layout */
+
+.role-sk .sk-posting-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.role-sk .sk-posting-details,
+.role-sk .sk-posting-requirements {
+    min-width: 0;
+}
+
+.role-sk .sk-posting-details h4 {
+    color: #172e50;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.role-sk .sk-posting-hint {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+/* Input fields */
+
+.role-sk .sk-posting-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.role-sk .sk-posting-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+}
+
+.role-sk .sk-posting-form input,
+.role-sk .sk-posting-form textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    background: #f8fafc;
+    border: 1px solid #d5dfec;
+    border-radius: 8px;
+    color: #1e293b;
+    font-size: 13px;
+    outline: none;
+    color-scheme: light;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.role-sk .sk-posting-form input {
+    min-height: 42px;
+}
+
+.role-sk .sk-posting-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.role-sk .sk-posting-form input:focus,
+.role-sk .sk-posting-form textarea:focus {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+}
+
+.role-sk .sk-posting-form input::placeholder,
+.role-sk .sk-posting-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Required documents panel */
+
+.role-sk .sk-posting-requirements {
+    padding: 18px;
+    background: #f3f7fd;
+    border: 1px solid #e0e9f7;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.role-sk .sk-posting-form .reqedit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+}
+
+.role-sk .sk-posting-form .reqedit > label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172e50;
+    margin: 0 0 4px;
+}
+
+.role-sk .sk-posting-form .reqrow {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 38px;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+}
+
+.role-sk .sk-posting-form .reqrow input {
+    background: #ffffff;
+    font-size: 12px;
+}
+
+.role-sk .sk-posting-form .reqrow button.no {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #dc2626;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.role-sk .sk-posting-form .reqrow button.no:hover {
+    background: #ffe4e6;
+}
+
+/* Add document button */
+
+.role-sk .sk-posting-form .addreq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px;
+    margin-top: 4px;
+    background: #e7efff;
+    border: 1px dashed #93b4f5;
+    border-radius: 8px;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.role-sk .sk-posting-form .addreq:hover {
+    background: #dbeafe;
+}
+
+.role-sk .sk-posting-form .addreq span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+/* Form action buttons */
+
+.role-sk .sk-posting-form .sk-posting-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.role-sk .sk-posting-actions button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.role-sk .sk-posting-actions button.p {
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    border: 1px solid #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37,99,235,.18);
+}
+
+.role-sk .sk-posting-actions button.p:hover {
+    background: #1e40af;
+}
+
+/* Published scholarship heading */
+
+.role-sk .sk-published-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.role-sk .sk-published-heading h3 {
+    color: #172e50;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.role-sk .sk-published-heading .mut {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.role-sk .sk-posting-count {
+    background: #e7efff;
+    color: #1d4ed8;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Published scholarship list */
+
+.role-sk .sk-published-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.role-sk .sk-published-card.card {
+    display: block;
+    padding: 20px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #dce5f2;
+    border-left: 4px solid #2563eb;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(25,65,130,.05);
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.role-sk .sk-published-card.card.clk:hover {
+    border-color: #93b4f5;
+    border-left-color: #2563eb;
+    box-shadow: 0 5px 16px rgba(25,65,130,.10);
+    transform: translateY(-2px);
+}
+
+.role-sk .sk-published-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.role-sk .sk-published-top > div:first-child {
+    min-width: 0;
+}
+
+.role-sk .sk-published-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #172e50;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.role-sk .sk-published-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Deadline and applicant count */
+
+.role-sk .sk-published-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+    color: #475569;
+    font-size: 12px;
+}
+
+.role-sk .sk-published-meta span {
+    background: #f1f5f9;
+    padding: 7px 12px;
+    border-radius: 6px;
+}
+
+/* Edit and delete buttons */
+
+.role-sk .sk-published-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    grid-column: auto;
+}
+
+.role-sk .sk-published-actions button {
+    padding: 8px 14px;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.role-sk .sk-published-actions button:hover {
+    background: #dbeafe;
+}
+
+.role-sk .sk-published-actions button.no {
+    background: #fff1f2;
+    color: #dc2626;
+    border-color: #fecdd3;
+}
+
+.role-sk .sk-published-actions button.no:hover {
+    background: #ffe4e6;
+}
+
+/* Required document chips */
+
+.role-sk .sk-published-card .rl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.role-sk .sk-published-card .chip {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 11px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    .role-sk .sk-posting-grid {
+        grid-template-columns: minmax(0,1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .role-sk .sk-posting-form.card {
+        padding: 16px;
+    }
+
+    .role-sk .sk-posting-header h3 {
+        font-size: 20px;
+    }
+
+    .role-sk .sk-posting-requirements {
+        padding: 14px;
+    }
+
+    .role-sk .sk-posting-actions button {
+        width: 100%;
+    }
+
+    .role-sk .sk-published-top {
+        flex-direction: column;
+    }
+
+    .role-sk .sk-published-card.card {
+        padding: 16px;
+    }
+}
+
+
+
+/* WBS 3.1.7 - Required document autocomplete */
+
+.role-sk .sk-posting-form .sk-req-search {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.role-sk .sk-posting-form .sk-req-suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: #ffffff;
+    border: 1px solid #d5dfec;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(25,65,130,.15);
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+.role-sk .sk-posting-form .sk-req-suggestion-heading {
+    padding: 9px 10px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.role-sk .sk-posting-form .sk-req-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #172e50;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.role-sk .sk-posting-form .sk-req-option:hover,
+.role-sk .sk-posting-form .sk-req-option:focus-visible {
+    background: #e7efff;
+    color: #1d4ed8;
+}
+
+.role-sk .sk-posting-form .sk-req-plus {
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.role-sk .sk-posting-form .addreq:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
