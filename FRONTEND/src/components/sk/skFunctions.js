@@ -102,7 +102,7 @@ export const initials = (name) => {
 export const cleanList = (list) => [...new Set(list.map((x) => x.trim()).filter(Boolean))];
 
 // the "+" button on the scholarship form adds the first of these that is not in the list yet
-const SUGGESTED_REQS = ['Barangay Indigency', 'Birth Certificate', 'Valid ID', 'Certificate of Good Moral Character', 'Parent or Guardian ID', 'Recent 2x2 Photo'];
+export const SUGGESTED_REQS = ['Barangay Indigency', 'Birth Certificate', 'Valid ID', 'Certificate of Good Moral Character', 'Parent or Guardian ID', 'Recent 2x2 Photo'];
 
 // Nagmumungkahi ng dagdag na requirement.
 export const nextSuggestion = (current) => {
